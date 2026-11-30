@@ -20,7 +20,7 @@ asking anything.
 |---|---|
 | `acuity_product` | `~/acuity_product` |
 | `abita_s2s` | `~/abita_s2s` |
-| `abita_middleware` | `~/amd_middleware` |
+| `abita_middleware` | `~/abita_middleware` |
 
 ## Steps
 

@@ -36,7 +36,7 @@ REPOS = {
                        "backend/internal/testaccess", "web/src/types", "web/src/mdx-components.tsx"],
     },
     "abita_s2s": {"path": HOME / "abita_s2s", "areas": ["src/abita_s2s/*"], "skip_areas": ["src/abita_s2s/__init__.py"]},
-    "amd_middleware": {"path": HOME / "amd_middleware", "areas": ["internal/*"], "skip_areas": []},
+    "amd_middleware": {"path": HOME / "abita_middleware", "areas": ["internal/*"], "skip_areas": []},
 }
 SOURCE = (".go", ".py", ".ts", ".tsx", ".js", ".mjs")
 GENERATED = ("*.gen.go", "*.gen.ts", "*_gen.go", "*/generated/*", "*.pb.go", "*/node_modules/*")
