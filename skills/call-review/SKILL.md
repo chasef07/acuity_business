@@ -19,7 +19,9 @@ the worst of it into prompt and code fixes.
 
 ## Steps
 
-1. **Pull.** Run, with a New York calendar day:
+1. **Pull.** Run, with the first New York calendar day of the window. `--days N`
+   counts forward from `--date`, so the last week is `--date` six days ago with
+   `--days 7` (a 2026-12-02 run read `--date` as the last day and pulled one day):
 
    ```bash
    ~/acuity_business/skills/call-review/scripts/pull_calls.py --date YYYY-MM-DD [--days N] --out <scratchpad>/calls-YYYY-MM-DD
