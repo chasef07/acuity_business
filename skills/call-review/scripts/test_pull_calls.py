@@ -93,6 +93,16 @@ class Render(unittest.TestCase):
         self.assertIn("[01:30] agent (interrupted): Monday works", text)
 
 
+    def test_reads_database_timestamps_with_short_fractions(self):
+        text = pull_calls.render_call(
+            1,
+            call(
+                started_at="2026-12-02T13:14:46.67897+00:00",
+                ended_at="2026-12-02T13:16:46.67897+00:00",
+            ),
+        )
+        self.assertIn("120s", text)
+
 class Stats(unittest.TestCase):
     def test_counts_silence_transfers_tools_and_tasks(self):
         calls = [
