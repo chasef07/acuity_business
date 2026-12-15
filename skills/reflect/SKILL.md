@@ -21,8 +21,11 @@ be ignored, a failing test cannot.
    Done when: every signal is listed, or there are none.
 
 2. **Keep lessons that will repeat.** Drop one-offs, weak evidence, and
-   anything an existing check, skill, or note already covers. Most runs end here
-   with "nothing to learn."
+   anything an existing check, skill, or note already covers. Run
+   `gh pr list --state open` in the destination repository and drop what an
+   open PR already proposes, naming that PR in the output instead: one lesson
+   was opened as three PRs while the first sat unmerged (2026-12-14). Most runs
+   end here with "nothing to learn."
    Done when: each remaining lesson names the signal that proves it.
 
 3. **Route each lesson** to the first destination that fits:
