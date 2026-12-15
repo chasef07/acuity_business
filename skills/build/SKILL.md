@@ -52,8 +52,10 @@ before anyone else does.
    findings still open after that go in the PR as open.
    Done when: a round is clean, or two rounds have run.
 
-5. **Close.** Commit with a Conventional Commit message, then use the `pr`
-   skill. Then use the `reflect` skill.
+5. **Close.** Commit with a Conventional Commit message that ends at its body:
+   the `pr` skill bars agent attribution, and it loads after the commit, so a
+   `Co-Authored-By` trailer once had to be rewritten out of a pushed branch
+   (2026-12-14). Then use the `pr` skill. Then use the `reflect` skill.
    Done when: the PR is open.
 
 ## Output
