@@ -69,6 +69,12 @@ class PromptTag(unittest.TestCase):
 
 
 class Render(unittest.TestCase):
+    def test_duration_reads_timestamps_with_short_fractions(self):
+        text = pull_calls.render_call(
+            1, call(started_at="2026-10-07T14:00:00.7+00:00", ended_at="2026-10-07T14:02:30.25+00:00")
+        )
+        self.assertIn("duration 149s", text)
+
     def test_transcript_keeps_full_tool_results_and_offsets(self):
         long_output = "slot " * 500
         text = pull_calls.render_call(

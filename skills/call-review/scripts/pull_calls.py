@@ -88,6 +88,13 @@ def connection_env(database_url, port):
     }
 
 
+def parse_time(value):
+    """Parse an ISO timestamp. Postgres trims trailing zeros from the fraction,
+    and before Python 3.11 fromisoformat accepts only 3 or 6 fraction digits."""
+    padded = re.sub(r"\.(\d+)", lambda m: "." + m.group(1)[:6].ljust(6, "0"), value.replace("Z", "+00:00"))
+    return datetime.fromisoformat(padded)
+
+
 def prompt_tag(c):
     if c.get("version_prompts"):
         return f"prompts-v{c['version_prompts']}"
@@ -125,7 +132,7 @@ def item_time(item):
         return value / 1000 if value > 1e12 else float(value)
     if isinstance(value, str):
         try:
-            return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+            return parse_time(value).timestamp()
         except ValueError:
             return None
     return None
@@ -176,10 +183,10 @@ def transcript_lines(c):
 def render_call(number, c):
     closeout = c.get("closeout") or {}
     evaluation = closeout.get("evaluation") or {}
-    started = datetime.fromisoformat(c["started_at"]).astimezone(ZONE)
+    started = parse_time(c["started_at"]).astimezone(ZONE)
     duration = "UNKNOWN"
     if c.get("ended_at"):
-        duration = f"{int((datetime.fromisoformat(c['ended_at']) - datetime.fromisoformat(c['started_at'])).total_seconds())}s"
+        duration = f"{int((parse_time(c['ended_at']) - parse_time(c['started_at'])).total_seconds())}s"
     out = [
         f"# Call {number:03d}",
         "",
