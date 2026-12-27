@@ -21,7 +21,10 @@ before anyone else does.
 
 1. **Scope.** Read the evidence (the request, a failing test, log, call, or
    report) and trace the code path the change touches. Write two lines: what
-   will change, and what will not. When the change depends on another
+   will change, and what will not. For a bug, name the cause and search for
+   everywhere else it shows up, then fix the rule that covers them all. A second
+   fix for the same cause means stop patching: dropped requests fixed one wording
+   at a time kept dropping others (2026-12-26). When the change depends on another
    repository's contract, read that repository with `git fetch` and
    `git show origin/main:<path>`, not its local checkout: a checkout 22 commits
    behind once reported a contract break that `main` had already fixed
@@ -41,7 +44,12 @@ before anyone else does.
    problems outside the scope; do not fix them. Leave cleanup to review.
    Done when: the new test passes, and fails without the change.
 
-3. **Verify.** Run the repository's checks. "It compiles" is not proof.
+3. **Verify.** Run the repository's checks. "It compiles" is not proof. When
+   the change alters what an AI agent says or decides, also replay real past
+   cases on the old and new versions: three versions with every test passing
+   handled real cases worse, and only the replay showed it (2026-12-26). Repeat
+   the riskiest cases about 10 times before each push, and report every failure,
+   including ones you judge harmless.
    Done when: checks pass and the before-and-after proof is captured.
 
 4. **Review.** Start a fresh subagent with `references/reviewer-brief.md`. Give
