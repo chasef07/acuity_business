@@ -47,7 +47,9 @@ before anyone else does.
 3. **Verify.** Run the repository's checks. "It compiles" is not proof. When
    the change alters what an AI agent says or decides, also replay real past
    cases on the old and new versions: three versions with every test passing
-   handled real cases worse, and only the replay showed it (2026-12-26).
+   handled real cases worse, and only the replay showed it (2026-12-26). Repeat
+   the riskiest cases about 10 times before each push, and report every failure,
+   including ones you judge harmless.
    Done when: checks pass and the before-and-after proof is captured.
 
 4. **Review.** Start a fresh subagent with `references/reviewer-brief.md`. Give

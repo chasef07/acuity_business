@@ -21,7 +21,9 @@ be ignored, a failing test cannot.
    each open lesson `held`, `repeated`, or `did not come up` in this task.
    List the user's corrections from their own messages in the transcript, not
    from a summary. Add the reviewer's findings, failed checks or tests,
-   retries, `BLOCKED` or `FAILED` workers, and workarounds. Then group them by
+   retries, `BLOCKED` or `FAILED` workers, and workarounds. Ask workers that
+   still hold context what they got wrong and what they lacked, and check their
+   answers against the logs. Then group them by
    cause: what did the agent lack or assume that led to each one? Many
    corrections usually share a few causes, and the cause is the lesson.
    Done when: every signal sits under a cause, or there are none.
