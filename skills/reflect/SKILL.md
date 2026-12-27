@@ -57,8 +57,9 @@ be ignored, a failing test cannot.
 
 5. **Update the scoreboard.** One row per lesson: the lesson, where it lives,
    the date, `worked if` (something the next run can see), and the marks so
-   far. After three `held` marks, drop the row and keep the rule. When a check
-   replaces a rule, or it has not come up in 90 days, delete the rule too.
+   far. After three `held` marks, drop the row and keep the rule. Delete a rule
+   only when a check replaces it, it proved wrong, or what it covers is gone.
+   Never delete a limit the user set without asking.
    Done when: every open lesson has a row, and no row is stale.
 
 6. **Name one harder ask.** After a big piece only: one thing the user would
